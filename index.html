@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>واقعی یا هوش مصنوعی؟</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090d1c;--panel:#121a31;--panel2:#1a2542;--line:#2b385e;--text:#f4f6ff;--muted:#9aa8ca;--purple:#9b7cff;--cyan:#54e2df;--gold:#ffd36b;--green:#48d597;--red:#ff6b85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263264 0%,#10172d 42%,var(--bg) 78%);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1080px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#0b1124;font-size:22px}.live{font-size:12px;color:var(--green);border:1px solid #286e5a;background:#12372f;padding:6px 12px;border-radius:30px}
+.hero{text-align:center;padding:24px 12px 30px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.2;margin:12px 0 8px;font-weight:900}.grad{background:linear-gradient(90deg,#fff,var(--cyan),#b69cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.card{background:linear-gradient(145deg,rgba(24,34,62,.96),rgba(15,23,43,.96));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 60px #0005}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#0d152b;border:1px solid var(--line);padding:13px;border-radius:16px;text-align:center}.stat b{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}.btn{padding:12px 20px;border-radius:13px;font-weight:800;transition:.2s}.primary{background:linear-gradient(100deg,var(--purple),#6c8cff);color:white;box-shadow:0 8px 24px #7865dd44}.secondary{background:#263353;color:white;border:1px solid #40517e}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.muted{color:var(--muted)}.field{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0b1328;color:white;outline:none}.field:focus{border-color:var(--purple)}label{font-size:13px;color:#c7d0e8;font-weight:700;display:block;margin:12px 0 7px}.progress{height:8px;background:#293656;border-radius:30px;overflow:hidden;margin:12px 0 20px}.progress>i{height:100%;display:block;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0%;transition:width .3s}.image-choice{border:2px solid #344263;border-radius:18px;padding:9px;background:#111b34;transition:.2s;cursor:pointer;min-width:0}.image-choice:hover{border-color:var(--purple);transform:translateY(-3px)}.image-choice img{width:100%;height:clamp(180px,30vw,340px);object-fit:cover;border-radius:12px;background:#263451;display:block}.image-choice strong{display:block;text-align:center;padding:10px 0 2px}.image-choice.selected{border-color:var(--cyan);box-shadow:0 0 0 3px #54e2df22}.timer{font-size:32px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.timer.urgent{color:var(--red);animation:pulse .6s infinite alternate}@keyframes pulse{to{transform:scale(1.1)}}.pill{background:#202d4d;color:#cbd5f4;border-radius:30px;padding:7px 12px;font-size:12px}.question{text-align:center;font-size:20px;font-weight:800;margin:18px 0}.leader-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #263353}.leader-row:last-child{border:0}.rank{width:30px;height:30px;border-radius:10px;background:#29385d;display:grid;place-items:center;font-weight:900}.score{color:var(--gold);font-weight:900}.upload-box{border:1px dashed #53658f;border-radius:14px;padding:10px;background:#0d152b}.preview{width:100%;height:125px;object-fit:cover;border-radius:9px;background:#263451;margin-top:8px}.stage-editor{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:#0e172d}.stage-editor h3{margin:0 0 10px}.correct{display:flex;gap:14px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.qr{background:white;border-radius:14px;padding:12px;display:inline-block;min-width:150px;min-height:150px}.qr img{display:block;width:150px;height:150px}.note{font-size:12px;color:var(--muted);line-height:1.9}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#243455;border:1px solid #52648e;padding:12px 18px;border-radius:12px;z-index:10;box-shadow:0 10px 30px #0008}
+@media(max-width:650px){.wrap{padding:14px}.card{padding:16px}.grid{gap:9px}.image-choice{padding:6px}.image-choice img{height:210px}.stats{gap:7px}.stat{padding:10px 4px}.stat b{font-size:20px}.top{margin-bottom:10px}.hero{padding:18px 8px 22px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div><span>REAL <span style="color:var(--cyan)">OR</span> AI</span></div><div class="live">● محیط بازی</div></header>
+<section class="hero"><div class="eyebrow">THE HUMAN EYE CHALLENGE</div><h1>واقعی یا <span class="grad">هوش مصنوعی؟</span></h1><p>چشم‌هات رو به چالش بکش؛ ۱۰ مرحله، ۱۰۰ امتیاز، یک برنده!</p></section>
+
+<section id="home" class="card">
+ <div class="row between"><div><h2 style="margin:0 0 5px">به چالش خوش اومدی!</h2><div class="muted">در هر مرحله، عکس واقعی را از بین دو تصویر انتخاب کن.</div></div><span class="pill">۱۰ × ۱۰ ثانیه</span></div>
+ <div class="stats"><div class="stat"><b>۱۰</b><span>مرحله بازی</span></div><div class="stat"><b>۱۰۰</b><span>حداکثر امتیاز</span></div><div class="stat"><b>۱۰ ثانیه</b><span>زمان هر مرحله</span></div></div>
+ <div><button class="btn primary" style="width:100%" onclick="show('join')">🎮 ورود به بازی</button></div>
+ <p class="note" style="margin-bottom:0">۱۰ مرحله هیجان‌انگیز در انتظار توست. آماده‌ای؟</p>
+</section>
+
+<section id="join" class="card hidden">
+ <button class="btn ghost" onclick="show('home')">← بازگشت</button><h2>ورود به بازی</h2><label>نام بازیکن</label><input id="playerName" class="field" maxlength="24" placeholder="مثلاً: علی"><p class="note">نامی وارد کن که در جدول امتیازات نمایش داده شود.</p><button class="btn primary" style="width:100%;margin-top:12px" onclick="startGame()">شروع بازی 🚀</button>
+</section>
+
+
+<section id="game" class="card hidden">
+ <div class="row between"><span class="pill" id="stageLabel">مرحله ۱ از ۱۰</span><div class="timer" id="timer">10</div></div>
+ <div class="progress"><i id="progress"></i></div>
+ <div class="row between"><span class="muted" id="who">بازیکن</span><span class="pill">امتیاز: <b id="score">۰</b> / ۱۰۰</span></div>
+ <div class="question">کدام تصویر واقعی است؟</div>
+ <div class="grid"><div class="image-choice" onclick="answer(0)"><img id="imgA" alt="تصویر A"><strong>تصویر A</strong></div><div class="image-choice" onclick="answer(1)"><img id="imgB" alt="تصویر B"><strong>تصویر B</strong></div></div>
+ <p class="note" style="text-align:center">برای ثبت پاسخ روی یکی از تصاویر بزن. هر پاسخ صحیح ۱۰ امتیاز دارد.</p>
+</section>
+
+<section id="result" class="card hidden" style="text-align:center">
+ <div style="font-size:54px">🏆</div><div class="eyebrow">CHALLENGE COMPLETED</div><h2 style="font-size:30px">بازی تموم شد!</h2><div class="muted" id="resultName"></div><div style="font-size:58px;font-weight:900;color:var(--gold);margin:12px" id="finalScore">۰</div><div class="muted">امتیاز از ۱۰۰</div><h3 id="resultMessage"></h3><button class="btn primary" onclick="show('leaderboard')">مشاهده جدول امتیازات</button><button class="btn secondary" onclick="show('home')" style="margin-right:8px">صفحه اصلی</button>
+</section>
+<section id="leaderboard" class="card hidden"><div class="row between"><h2 style="margin:0">🏆 جدول امتیازات</h2><button class="btn ghost" onclick="show('home')">خانه</button></div><div id="leaders" style="margin-top:15px"></div><p class="note">امتیازها در این نسخه روی همین مرورگر نگهداری می‌شوند.</p></section>
+</main><div id="toast" class="toast hidden"></div>
+<script src="game-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const stages = (window.GAME_CONFIG && Array.isArray(window.GAME_CONFIG.stages))
+  ? window.GAME_CONFIG.stages : [];
+let player='',score=0,index=0,timeLeft=10,tick=null,locked=false;
+let scores=JSON.parse(localStorage.getItem('rai_scores')||'[]');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function show(id){['home','join','game','result','leaderboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='leaderboard')renderLeaders()}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function startGame(){player=$('playerName').value.trim();if(!player){toast('لطفاً نامت را وارد کن.');return}if(stages.length!==10 || stages.some(s=>!s.a||!s.b)){toast('بازی هنوز توسط برگزارکننده آماده نشده است.');return}score=0;index=0;show('game');$('who').textContent=player;loadStage()}
+function loadStage(){if(index>=10){finish();return}locked=false;timeLeft=10;$('timer').textContent='10';$('timer').classList.remove('urgent');$('stageLabel').textContent=`مرحله ${fa(index+1)} از ۱۰`;$('score').textContent=fa(score);$('progress').style.width=(index*10)+'%';$('imgA').src=stages[index].a;$('imgB').src=stages[index].b;document.querySelectorAll('.image-choice').forEach(x=>x.classList.remove('selected'));clearInterval(tick);tick=setInterval(()=>{timeLeft--;$('timer').textContent=fa(timeLeft);if(timeLeft<=3)$('timer').classList.add('urgent');if(timeLeft<=0)nextStage()},1000)}
+function answer(choice){if(locked)return;locked=true;clearInterval(tick);if(choice===stages[index].correct){score+=10;toast('آفرین! پاسخ درست بود +۱۰ امتیاز 🎉')}else toast('این بار درست نبود!');$('score').textContent=fa(score);document.querySelectorAll('.image-choice')[choice].classList.add('selected');setTimeout(nextStage,650)}
+function nextStage(){if(locked===false)locked=true;clearInterval(tick);index++;loadStage()}
+function finish(){clearInterval(tick);$('progress').style.width='100%';scores.push({name:player,score:score,date:new Date().toISOString()});scores.sort((a,b)=>b.score-a.score);localStorage.setItem('rai_scores',JSON.stringify(scores.slice(0,100)));$('resultName').textContent=player;$('finalScore').textContent=fa(score);$('resultMessage').textContent=score===100?'تبریک! تو برنده کامل این چالشی! 🏆':score>=70?'عالی بود! به جمع حرفه‌ای‌ها نزدیک شدی.':score>=40?'خوب بود! دفعه بعد بهتر عمل می‌کنی.':'تمرین کن؛ چالش بعدی منتظرته!';show('result')}
+function renderLeaders(){let list=scores.slice().sort((a,b)=>b.score-a.score);$('leaders').innerHTML=list.length?list.map((x,i)=>`<div class="leader-row"><div class="row"><span class="rank">${fa(i+1)}</span><b>${escapeHtml(x.name)}</b></div><span class="score">${fa(x.score)} امتیاز</span></div>`).join(''):'<p class="muted">هنوز امتیازی ثبت نشده است.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+if(new URLSearchParams(location.search).has('play'))show('join');
+
+
+document.addEventListener("keydown", function(event) {
+    if (
+        event.altKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "o"
+    ) {
+        const password = prompt("رمز عبور مدیر را وارد کنید:");
+
+        if (password === "RAI-Reset-2026") {
+
+            const confirmReset = confirm(
+                "آیا مطمئنی که می‌خواهی جدول امتیازات پاک شود؟"
+            );
+
+            if (confirmReset) {
+                localStorage.removeItem("rai_scores");
+
+                alert("جدول امتیازات با موفقیت ریست شد!");
+
+                location.reload();
+            }
+
+        } else if (password !== null) {
+            alert("رمز عبور اشتباه است!");
+        }
+    }
+});
+
+</script></body></html>
